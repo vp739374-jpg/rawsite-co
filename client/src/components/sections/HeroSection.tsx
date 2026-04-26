@@ -1,5 +1,14 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useScrollToSection } from '@/hooks/useScrollToSection';
+import { motion } from 'framer-motion';
+import { useAnimation } from '@/contexts/AnimationContext';
+import {
+  containerVariants,
+  headlineVariants,
+  bodyTextVariants,
+  fadeInUpSmallVariants,
+} from '@/lib/animations';
+import { Button } from '@/components/ui/button';
 
 /**
  * DESIGN: Hero Section
@@ -10,13 +19,19 @@ import { useScrollToSection } from '@/hooks/useScrollToSection';
  * - Subtle noise/grain texture overlay
  * - Asymmetric layout with generous whitespace
  * - CTA button scrolls to Instagram section
+ * - Premium motion: staggered entry animations
  */
 
 export default function HeroSection() {
   const ref = useScrollAnimation();
   const { scrollToSection } = useScrollToSection();
+  const { isAnimationEnabled } = useAnimation();
+
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center justify-start overflow-hidden bg-background">
+    <section
+      ref={ref}
+      className="relative min-h-screen flex items-center justify-start overflow-hidden bg-background"
+    >
       {/* Subtle Grain Texture Overlay */}
       <div
         className="absolute inset-0 opacity-5 pointer-events-none"
@@ -27,28 +42,51 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Content Container */}
-      <div className="container relative z-10 py-20 md:py-0">
+      {/* Content Container - Animated */}
+      <motion.div
+        className="container relative z-10 py-20 md:py-0"
+        initial={isAnimationEnabled ? 'hidden' : 'visible'}
+        animate="visible"
+        variants={containerVariants}
+      >
         <div className="max-w-4xl">
-          {/* Main Headline */}
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-8 md:mb-12">
-            We Build Websites That Mean Business.
-          </h1>
-
-          {/* Subtext */}
-          <p className="text-lg md:text-xl text-muted-foreground mb-12 md:mb-16 max-w-2xl font-light">
-            Strategic design and development for brands that demand excellence. We create digital experiences that drive results.
-          </p>
-
-          {/* CTA Button */}
-          <button 
-            onClick={() => scrollToSection('instagram-section')}
-            className="btn-outline hover:scale-105 transition-transform duration-300"
+          {/* Main Headline - Animated */}
+          <motion.h1
+            className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-8 md:mb-12"
+            variants={headlineVariants}
+            initial="hidden"
+            animate="visible"
           >
-            Start a Project
-          </button>
+            We Build Websites That Mean Business.
+          </motion.h1>
+
+          {/* Subtext - Animated */}
+          <motion.p
+            className="text-lg md:text-xl text-muted-foreground mb-12 md:mb-16 max-w-2xl font-light"
+            variants={bodyTextVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            Strategic design and development for brands that demand excellence. We create digital experiences that drive results.
+          </motion.p>
+
+          {/* CTA Button - Animated */}
+          <motion.div
+            variants={fadeInUpSmallVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <Button
+              onClick={() => scrollToSection('instagram-section')}
+              variant="outline"
+              size="lg"
+              className="btn-outline"
+            >
+              Start a Project
+            </Button>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Decorative Hairline at Bottom */}
       <div className="absolute bottom-0 left-0 right-0 h-px bg-border" />

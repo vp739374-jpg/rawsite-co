@@ -1,4 +1,7 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { motion } from 'framer-motion';
+import { useAnimation } from '@/contexts/AnimationContext';
+import { staggerContainerVariants, fadeInUpVariants } from '@/lib/animations';
 
 /**
  * DESIGN: Services Section
@@ -8,6 +11,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
  * - Short descriptions
  * - Hover effect: card inverts to black with off-white text
  * - Asymmetric spacing for visual tension
+ * - Premium motion: staggered card entry animations
  */
 
 const services = [
@@ -35,21 +39,36 @@ const services = [
 
 export default function ServicesSection() {
   const ref = useScrollAnimation();
+  const { isAnimationEnabled } = useAnimation();
+
   return (
     <section ref={ref} className="section bg-background">
       <div className="container">
-        {/* Section Title */}
-        <div className="mb-20 md:mb-32">
+        {/* Section Title - Animated */}
+        <motion.div
+          className="mb-20 md:mb-32"
+          initial={isAnimationEnabled ? 'hidden' : 'visible'}
+          whileInView="visible"
+          variants={fadeInUpVariants}
+          viewport={{ once: true, margin: '-100px' }}
+        >
           <h2 className="text-5xl md:text-6xl font-bold leading-tight">Our Services</h2>
           <div className="divider-hairline mt-8" />
-        </div>
+        </motion.div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        {/* Services Grid - Staggered Animation */}
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12"
+          initial={isAnimationEnabled ? 'hidden' : 'visible'}
+          whileInView="visible"
+          variants={staggerContainerVariants}
+          viewport={{ once: true, margin: '-100px' }}
+        >
           {services.map((service, index) => (
-            <div
+            <motion.div
               key={index}
-              className="service-card group"
+              className="service-card group hover-lift"
+              variants={fadeInUpVariants}
             >
               {/* Service Number */}
               <div className="text-6xl md:text-7xl font-bold mb-6 text-muted-foreground group-hover:text-background transition-colors duration-300">
@@ -65,9 +84,9 @@ export default function ServicesSection() {
               <p className="text-base md:text-lg text-muted-foreground group-hover:text-background/80 transition-colors duration-300">
                 {service.description}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,19 +1,56 @@
 import * as React from "react";
+import { motion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
+import { useAnimation } from "@/contexts/AnimationContext";
+import { cardHoverVariants } from "@/lib/animations";
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card"
-      className={cn(
-        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
-        className
-      )}
-      {...props}
-    />
-  );
+interface CardProps extends React.ComponentProps<"div"> {
+  enableMotion?: boolean;
+  glassmorphic?: boolean;
 }
+
+const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, enableMotion = true, glassmorphic = false, ...props }, ref) => {
+    const { isAnimationEnabled } = useAnimation();
+    const shouldAnimate = enableMotion && isAnimationEnabled;
+    const baseClasses = cn(
+      "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
+      glassmorphic && "glassmorphic",
+      className
+    );
+
+    if (shouldAnimate) {
+      return (
+        <motion.div
+          ref={ref}
+          data-slot="card"
+          className={baseClasses}
+          variants={cardHoverVariants}
+          initial="rest"
+          whileHover="hover"
+          transition={{
+            type: "tween",
+            ease: "easeInOut",
+            duration: 0.3,
+          }}
+          {...(props as any)}
+        />
+      );
+    }
+
+    return (
+      <div
+        ref={ref}
+        data-slot="card"
+        className={baseClasses}
+        {...props}
+      />
+    );
+  }
+);
+
+Card.displayName = "Card";
 
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
