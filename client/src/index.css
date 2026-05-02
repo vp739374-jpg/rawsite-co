@@ -4,11 +4,11 @@
 @custom-variant dark (&:is(.dark *));
 
 /* 
-  DESIGN SYSTEM: Editorial Brutalism with Luxury Restraint
-  - Monochromatic palette: Off-white (#F5F2EE) + Near-black (#1C1C1C)
-  - Typography-driven: Bebas Neue (display), DM Sans (body)
-  - Whitespace-focused: Generous spacing, asymmetric layouts
-  - Micro-interactions: Subtle, refined, editorial
+  DESIGN SYSTEM: Wine & Cream Elegance
+  - Cream background with wine/ink typography
+  - Typography-driven: Instrument Serif (display), Inter (body)
+  - Elegant color palette: wine (#6B2535), cream (#F5EFE0), ink (#1A1614)
+  - Refined micro-interactions and smooth scrolling
 */
 
 @theme inline {
@@ -48,89 +48,105 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  /* Wine color variants for custom utilities */
+  --color-wine: var(--wine);
+  --color-wine-light: var(--wine-light);
+  --color-wine-deep: var(--wine-deep);
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-copper: var(--copper);
 }
 
 :root {
-  /* Monochromatic Color Palette */
-  --off-white: #F5F2EE;
-  --near-black: #1C1C1C;
+  /* Wine & Cream Color Palette */
+  --wine: #6B2535;
+  --wine-light: #8B3545;
+  --wine-deep: #4A1A25;
+  --cream: #F5EFE0;
+  --cream-dark: #EDE6D3;
+  --ink: #1A1614;
+  --ink-soft: #3A2E2A;
+  --copper: #C5856E;
   
-  /* Primary colors (used for accents and interactive elements) */
-  --primary: var(--near-black);
-  --primary-foreground: var(--off-white);
-  --sidebar-primary: var(--near-black);
-  --sidebar-primary-foreground: var(--off-white);
+  /* Primary colors */
+  --primary: var(--wine);
+  --primary-foreground: var(--cream);
+  --sidebar-primary: var(--wine);
+  --sidebar-primary-foreground: var(--cream);
   
-  /* Chart colors (monochromatic grays) */
-  --chart-1: #2A2A2A;
-  --chart-2: #3A3A3A;
-  --chart-3: #4A4A4A;
-  --chart-4: #5A5A5A;
-  --chart-5: #6A6A6A;
+  /* Chart colors (warm tones) */
+  --chart-1: var(--wine);
+  --chart-2: var(--wine-light);
+  --chart-3: var(--copper);
+  --chart-4: var(--ink-soft);
+  --chart-5: var(--ink);
   
   /* Spacing and radius */
   --radius: 0;
   
   /* Background and foreground */
-  --background: #F5F2EE;
-  --foreground: #1C1C1C;
-  --card: #F5F2EE;
-  --card-foreground: #1C1C1C;
-  --popover: #F5F2EE;
-  --popover-foreground: #1C1C1C;
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--cream-dark);
+  --card-foreground: var(--ink);
+  --popover: var(--cream-dark);
+  --popover-foreground: var(--ink);
   
   /* Secondary and muted */
-  --secondary: #E8E5E0;
-  --secondary-foreground: #1C1C1C;
-  --muted: #D9D6D1;
-  --muted-foreground: #4A4A4A;
+  --secondary: var(--wine);
+  --secondary-foreground: var(--cream);
+  --muted: var(--ink-soft);
+  --muted-foreground: var(--ink-soft);
   
   /* Accent */
-  --accent: #1C1C1C;
-  --accent-foreground: #F5F2EE;
+  --accent: var(--wine);
+  --accent-foreground: var(--cream);
   
   /* Destructive (error state) */
-  --destructive: #DC2626;
-  --destructive-foreground: #F5F2EE;
+  --destructive: #EF4444;
+  --destructive-foreground: var(--cream);
   
   /* Border and input */
-  --border: #D9D6D1;
-  --input: #E8E5E0;
-  --ring: #1C1C1C;
+  --border: rgba(107, 37, 53, 0.1);
+  --input: rgba(107, 37, 53, 0.05);
+  --ring: var(--wine);
   
   /* Sidebar */
-  --sidebar: #F5F2EE;
-  --sidebar-foreground: #1C1C1C;
-  --sidebar-accent: #1C1C1C;
-  --sidebar-accent-foreground: #F5F2EE;
-  --sidebar-border: #D9D6D1;
-  --sidebar-ring: #1C1C1C;
+  --sidebar: var(--cream);
+  --sidebar-foreground: var(--ink);
+  --sidebar-accent: var(--wine);
+  --sidebar-accent-foreground: var(--cream);
+  --sidebar-border: rgba(107, 37, 53, 0.1);
+  --sidebar-ring: var(--wine);
 }
 
 .dark {
-  --background: #1C1C1C;
-  --foreground: #F5F2EE;
-  --card: #2A2A2A;
-  --card-foreground: #F5F2EE;
-  --popover: #2A2A2A;
-  --popover-foreground: #F5F2EE;
-  --secondary: #3A3A3A;
-  --secondary-foreground: #F5F2EE;
-  --muted: #4A4A4A;
-  --muted-foreground: #B8B5B0;
-  --accent: #F5F2EE;
-  --accent-foreground: #1C1C1C;
+  /* Wine & Cream theme (light/warm aesthetic) */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--cream-dark);
+  --card-foreground: var(--ink);
+  --popover: var(--cream-dark);
+  --popover-foreground: var(--ink);
+  --secondary: var(--wine);
+  --secondary-foreground: var(--cream);
+  --muted: var(--ink-soft);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--wine);
+  --accent-foreground: var(--cream);
   --destructive: #EF4444;
-  --destructive-foreground: #1C1C1C;
-  --border: #3A3A3A;
-  --input: #2A2A2A;
-  --ring: #F5F2EE;
-  --sidebar: #2A2A2A;
-  --sidebar-foreground: #F5F2EE;
-  --sidebar-accent: #F5F2EE;
-  --sidebar-accent-foreground: #1C1C1C;
-  --sidebar-border: #3A3A3A;
-  --sidebar-ring: #F5F2EE;
+  --destructive-foreground: var(--cream);
+  --border: rgba(107, 37, 53, 0.1);
+  --input: rgba(107, 37, 53, 0.05);
+  --ring: var(--wine);
+  --sidebar: var(--cream);
+  --sidebar-foreground: var(--ink);
+  --sidebar-accent: var(--wine);
+  --sidebar-accent-foreground: var(--cream);
+  --sidebar-border: rgba(107, 37, 53, 0.1);
+  --sidebar-ring: var(--wine);
 }
 
 @layer base {
@@ -140,14 +156,16 @@
   
   body {
     @apply bg-background text-foreground;
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Inter', sans-serif;
   }
   
   /* Typography System */
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Bebas Neue', 'DM Sans', sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    font-family: 'Instrument Serif', serif;
+    --font-display: 'Instrument Serif', serif;
+    font-weight: 400;
+    letter-spacing: -0.03em;
   }
   
   h1 {
@@ -213,9 +231,37 @@
   /* Editorial Button Style */
   .btn-outline {
     @apply px-8 py-4 border-2 border-foreground text-foreground bg-transparent hover:bg-foreground hover:text-background transition-all duration-300 ease-out;
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
     letter-spacing: 0.05em;
+  }
+  
+  /* Liquid Glass Effect Button */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+      rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+      rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
   }
   
   /* Hairline Divider */
@@ -243,6 +289,30 @@
       opacity: 1;
       transform: translateY(0);
     }
+  }
+  
+  /* Fade Rise Animation */
+  @keyframes fade-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-rise {
+    animation: fade-rise 0.8s ease-out both;
+  }
+  
+  .animate-fade-rise-delay {
+    animation: fade-rise 0.8s ease-out 0.2s both;
+  }
+  
+  .animate-fade-rise-delay-2 {
+    animation: fade-rise 0.8s ease-out 0.4s both;
   }
   
   /* Link Underline Animation */
@@ -280,7 +350,15 @@
   .marquee {
     animation: marquee 20s linear infinite;
   }
-  
+}
+
+@layer utilities {
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+}
+
+@layer components {
   /* Service Card Hover Inversion */
   .service-card {
     @apply border border-border p-8 transition-all duration-300 ease-out;
@@ -482,4 +560,16 @@
       transform: none;
     }
   }
+
+  /* Navigation responsive styles */
+  @media (min-width: 640px) {
+    nav > div:nth-child(2) {
+      display: flex !important;
+    }
+    
+    nav > button {
+      display: none !important;
+    }
+  }
 }
+

@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow anyone to read (public data)
+    match /{document=**} {
+      allow read: if true;
+    }
+    
+    // Allow anyone to write to the inquiries collection
+    match /inquiries/{document=**} {
+      allow create: if request.resource.data.size() > 0
+        && request.resource.data.keys().hasAll(['firstName', 'email', 'service', 'submittedAt']);
+      allow read, write: if false; // No other operations allowed
+    }
+  }
+}

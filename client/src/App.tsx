@@ -6,12 +6,20 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { AnimationProvider } from "./contexts/AnimationContext";
 import Home from "./pages/Home";
+import Studio from "./pages/Studio";
+import About from "./pages/About";
+import Process from "./pages/Process";
+import ReachUs from "./pages/ReachUs";
 
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/services"} component={Studio} />
+      <Route path={"/about"} component={About} />
+      <Route path={"/process"} component={Process} />
+      <Route path={"/contact"} component={ReachUs} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
